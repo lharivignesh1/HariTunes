@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Hari Tunes listener profile, preferences, and aggregate listening metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "photoUrl": { "type": "string", "description": "Optional user profile photo URL." },
+        "themeMode": { "type": "string", "enum": ["DARK_GLASS", "LIGHT_GLASS", "SYSTEM"] },
+        "audioQuality": { "type": "string", "enum": ["320kbps", "160kbps", "96kbps", "48kbps", "12kbps"] },
+        "preferredLanguage": { "type": "string", "description": "Primary regional music language." },
+        "autoplayEnabled": { "type": "boolean" },
+        "crossfadeSeconds": { "type": "integer" },
+        "playbackSpeed": { "type": "number" },
+        "totalListeningSeconds": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "themeMode", "audioQuality", "preferredLanguage", "autoplayEnabled", "crossfadeSeconds", "playbackSpeed", "totalListeningSeconds", "streakDays", "createdAt", "updatedAt"]
+    },
+    "LikedSong": {
+      "title": "LikedSong",
+      "description": "A song saved to the user's Liked Songs collection (stores durable ID and metadata, never expiring CDN stream URLs).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "songId": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "album": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "durationSec": { "type": "integer" },
+        "language": { "type": "string" },
+        "year": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "songId", "title", "artist", "album", "artworkUrl", "durationSec", "language", "year", "createdAt"]
+    },
+    "UserPlaylist": {
+      "title": "UserPlaylist",
+      "description": "A user-created music playlist with metadata and visibility controls.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PRIVATE", "PUBLIC"] },
+        "folder": { "type": "string" },
+        "trackCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "description", "artworkUrl", "visibility", "folder", "trackCount", "createdAt", "updatedAt"]
+    },
+    "PlaylistTrack": {
+      "title": "PlaylistTrack",
+      "description": "Ordered track entry inside a user playlist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "songId": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "album": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "durationSec": { "type": "integer" },
+        "language": { "type": "string" },
+        "position": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "songId", "title", "artist", "album", "artworkUrl", "durationSec", "language", "position", "createdAt"]
+    },
+    "PlaybackHistoryEntry": {
+      "title": "PlaybackHistoryEntry",
+      "description": "Listening history log entry driving Recently Played and Hari Wrapped statistics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "songId": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "album": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "durationSec": { "type": "integer" },
+        "listenedSec": { "type": "integer" },
+        "language": { "type": "string" },
+        "genre": { "type": "string" },
+        "playedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "songId", "title", "artist", "album", "artworkUrl", "durationSec", "listenedSec", "language", "genre", "playedAt"]
+    },
+    "FollowedArtist": {
+      "title": "FollowedArtist",
+      "description": "Artist followed by the user for personalized recommendations.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "artworkUrl", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile, settings, and listening metrics."
+    },
+    "/users/{userId}/likedSongs/{songId}": {
+      "schema": { "$ref": "#/entities/LikedSong" },
+      "description": "User's liked songs metadata."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/UserPlaylist" },
+      "description": "User's custom playlists."
+    },
+    "/users/{userId}/playlists/{playlistId}/tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/PlaylistTrack" },
+      "description": "Tracks belonging to a user's playlist."
+    },
+    "/users/{userId}/history/{entryId}": {
+      "schema": { "$ref": "#/entities/PlaybackHistoryEntry" },
+      "description": "User's playback history and analytics events."
+    },
+    "/users/{userId}/followedArtists/{artistKey}": {
+      "schema": { "$ref": "#/entities/FollowedArtist" },
+      "description": "Artists followed by the user."
+    }
+  }
+}

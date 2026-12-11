@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-haritune-d6f57a38-c0f7-4188-9c6e-728f8a0af4b1</string>
+    <string name="recaptcha_site_key" translatable="false">6Ld20EQuAAAAAFfPJ-1vui78ywcLwSvS7EY65WYf</string>
+</resources>

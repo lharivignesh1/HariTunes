@@ -1,0 +1,6 @@
+{
+  "name": "Hari Tunes",
+  "description": "Next-generation glassmorphism music streaming app with live JioSaavn streaming, AI DJ, playlists, lyrics, equalizer, listening insights, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
